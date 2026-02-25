@@ -1,0 +1,6 @@
+	[{ "location" : "nero", "music" : "LaTaverna"},
+	{ "speaker" : "Grak", "text" : "Hello, Brian!"},
+	{ "speaker" : "Brian", "text" : "Hello, Grak!"},
+	{ "speaker" : "Grak", "text" : "Have you seen my hat?"},
+	{ "speaker" : "Brian", "text" : "Check on the scarecrow on the field"},
+	]

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialoguePosition" load_steps=2 format=3 uid="uid://rwlwscihi86"]
+
+[ext_resource type="Script" uid="uid://5xg1jsnq0xpt" path="res://FablerScript/dialogue_position.gd" id="1_05k4s"]
+
+[resource]
+script = ExtResource("1_05k4s")
+file = "test.json"
+metadata/_custom_type_script = "uid://5xg1jsnq0xpt"

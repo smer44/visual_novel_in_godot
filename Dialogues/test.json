@@ -1,0 +1,28 @@
+	[{ "location" : "nero", "music" : "LaTaverna"},
+	{ "speaker" : "io", "text" : "Once upon a time"},
+	{ "speaker" : "io", "text" : "There was a wise man with his wife living in a small village"},
+	{ "speaker" : "Grak", "text" : "Honey, where have you put my hat?"},
+	{ "speaker" : "io", "text" : "Asked the old man"},
+	{ "speaker" : "Gretta", "text" : "Why should i know, you dumbass?"},
+	{"speaker" : "io", "text" : "The aquard pause was for the moment"},
+	{"speaker" : "Grak", "text" : ""},
+	{ "speaker" : "Grak", "text" : "How rude, i do not want to see you any more."},
+	{ "speaker" : "Gretta", "emote" :  "sorpresa", "text" : "Then go and look for your hat, moron!"},
+	{ "choices" :
+		[
+			{ "text" : "Look at the barn", "goto" : "first_choice" },
+			{ "text" : "Look at the stables", "goto" : "second_choice"}
+		]
+	},
+	
+	{ "anchor" : "first_choice"},
+		{"speaker" : "io", "text" : "And so Grak went to the barn"},
+		{ "speaker" : "Grak", "emote" :  "standard", "text" : "Beh, what a bitch!"},
+	{ "goto" : "end", "transition" : "fade"},
+	
+	{ "anchor" : "second_choice"},
+		{"speaker" : "io", "text" : "And so Grak went to the stables"},
+		{ "speaker" : "Grak", "emote" :  "standard", "text" : "Beh, it is getting dark!"},
+	{ "goto" : "end", "transition" : "fade"},
+	{ "anchor" : "end"},
+	]

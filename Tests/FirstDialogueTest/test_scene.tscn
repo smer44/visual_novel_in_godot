@@ -1,0 +1,317 @@
+[gd_scene load_steps=40 format=3 uid="uid://binnvd33u7f86"]
+
+[ext_resource type="Texture2D" uid="uid://c33r30bldwtmf" path="res://UISprites/text_panel.png" id="1_xnyca"]
+[ext_resource type="Script" uid="uid://boecd7op5p6um" path="res://FablerScript/fabler.gd" id="2_abrxi"]
+[ext_resource type="Resource" uid="uid://rwlwscihi86" path="res://Tests/FirstDialogueTest/first_test_dialogue_position.tres" id="3_abrxi"]
+[ext_resource type="Script" uid="uid://qrb24rw8gljg" path="res://FablerScript/text_fabler.gd" id="3_ytc62"]
+[ext_resource type="Script" uid="uid://ddvkirp3abma0" path="res://FablerScript/image_fabler.gd" id="4_2b1y0"]
+[ext_resource type="Script" uid="uid://d4ius042vcby2" path="res://FablerScript/state_wait_click.gd" id="5_c032i"]
+[ext_resource type="Script" uid="uid://da1iwdhcvihwn" path="res://FablerScript/state_execute_and_next.gd" id="7_ytc62"]
+[ext_resource type="Script" uid="uid://s54nagdq55t0" path="res://FablerScript/state_choice.gd" id="8_2b1y0"]
+[ext_resource type="Texture2D" uid="uid://cioo1aodajqnm" path="res://AnimatedSprites/GRAKf1.png" id="9_3qcvw"]
+[ext_resource type="Script" uid="uid://c6rpvcb57s68t" path="res://PlayerScript/StateMashines/player_25d_state_mashine.gd" id="9_b5pcw"]
+[ext_resource type="Texture2D" uid="uid://cl6o2ri8sc8n4" path="res://AnimatedSprites/GRAKf2.png" id="10_u3tdf"]
+[ext_resource type="Texture2D" uid="uid://di36drnt8ihhk" path="res://AnimatedSprites/GRAKf3.png" id="11_6jcgq"]
+[ext_resource type="Script" uid="uid://6f3kuubp71ia" path="res://PlayerScript/States/idle_nojump_state.gd" id="13_m57vs"]
+[ext_resource type="Script" uid="uid://b1lliiw74kohu" path="res://PlayerScript/States/walk_25d_nojump_state.gd" id="14_ivreu"]
+[ext_resource type="Script" uid="uid://boi3cj5kx5ucd" path="res://PlayerScript/States/interacting_state.gd" id="15_m57vs"]
+[ext_resource type="Texture2D" uid="uid://ykxwtwxe8rle" path="res://AnimatedSprites/Brian_idle.png" id="16_4wh50"]
+[ext_resource type="Script" uid="uid://dxjjefecrn7ux" path="res://PlayerScript/Interaction/interactable.gd" id="16_jbqsh"]
+[ext_resource type="Resource" uid="uid://b2tafj4vqi210" path="res://Tests/FirstDialogueTest/test_brian_dialogue_position.tres" id="17_2hxnd"]
+[ext_resource type="Texture2D" uid="uid://yr2a6v7ll6yh" path="res://AnimatedSprites/Brian3.png" id="17_jbqsh"]
+[ext_resource type="Texture2D" uid="uid://bj2en5qsawpmd" path="res://AnimatedSprites/Brian2.png" id="18_2hxnd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2b1y0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m57vs"]
+
+[sub_resource type="Sky" id="Sky_ivreu"]
+sky_material = SubResource("ProceduralSkyMaterial_m57vs")
+
+[sub_resource type="Environment" id="Environment_m57vs"]
+background_mode = 2
+sky = SubResource("Sky_ivreu")
+
+[sub_resource type="PrismMesh" id="PrismMesh_6adnx"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_m57vs"]
+data = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2b1y0"]
+height = 1.5004883
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_3qcvw"]
+viewport_path = NodePath("CharacterBody3D/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2hxnd"]
+viewport_path = NodePath("CharacterBody3D/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3qcvw"]
+resource_local_to_scene = true
+transparency = 1
+albedo_texture = SubResource("ViewportTexture_3qcvw")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_2hxnd")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_u3tdf"]
+material = SubResource("StandardMaterial3D_3qcvw")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2b1y0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_3qcvw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_u3tdf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_6jcgq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m57vs"]
+radius = 1.0273438
+height = 2.0546875
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4wh50"]
+viewport_path = NodePath("NPC/Brian/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jbqsh"]
+viewport_path = NodePath("NPC/Brian/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wh50"]
+resource_local_to_scene = true
+transparency = 1
+albedo_texture = SubResource("ViewportTexture_4wh50")
+metallic_specular = 0.0
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_jbqsh")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_m57vs"]
+material = SubResource("StandardMaterial3D_4wh50")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ivreu"]
+points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gj6u5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_4wh50")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_jbqsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_2hxnd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextTextureRect" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_xnyca")
+expand_mode = 2
+
+[node name="TextLabel" type="Label" parent="Control/TextTextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "text text"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PortraitPanelTextureRect" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 357.0
+offset_right = 236.0
+offset_bottom = 644.0
+texture = ExtResource("1_xnyca")
+expand_mode = 1
+
+[node name="PortraitTextureRect" type="TextureRect" parent="Control/PortraitPanelTextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 23.0
+offset_right = -5.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="ChoicesTextureRect" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.5
+offset_top = -64.0
+offset_right = 151.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xnyca")
+expand_mode = 1
+
+[node name="ChoicesVBoxContainer" type="VBoxContainer" parent="Control/ChoicesTextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Decoration" type="Node3D" parent="."]
+
+[node name="FloorMeshInstance3D" type="MeshInstance3D" parent="Decoration"]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_2b1y0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Decoration"]
+environment = SubResource("Environment_m57vs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Decoration"]
+
+[node name="PrismObstackleMeshInstance3D" type="MeshInstance3D" parent="Decoration/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3928819, 0, -1.2475495)
+mesh = SubResource("PrismMesh_6adnx")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Decoration/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3928819, 0, -1.2475495)
+shape = SubResource("ConcavePolygonShape3D_m57vs")
+
+[node name="Fabler" type="Node" parent="." node_paths=PackedStringArray("exetutors", "waitClickState", "executeAndNextState", "choiceState")]
+script = ExtResource("2_abrxi")
+exetutors = [NodePath("TextFabler"), NodePath("PortraitFabler")]
+waitClickState = NodePath("States/WaitClick")
+executeAndNextState = NodePath("States/NoWaitClick")
+choiceState = NodePath("States/Choice")
+starting_position = ExtResource("3_abrxi")
+
+[node name="TextFabler" type="Node" parent="Fabler" node_paths=PackedStringArray("ui_text", "ui_text_control")]
+script = ExtResource("3_ytc62")
+ui_text = NodePath("../../Control/TextTextureRect/TextLabel")
+ui_text_control = NodePath("../../Control/TextTextureRect")
+
+[node name="PortraitFabler" type="Node" parent="Fabler" node_paths=PackedStringArray("ui_image", "ui_image_control")]
+script = ExtResource("4_2b1y0")
+ui_image = NodePath("../../Control/PortraitPanelTextureRect/PortraitTextureRect")
+ui_image_control = NodePath("../../Control/PortraitPanelTextureRect")
+
+[node name="States" type="Node" parent="Fabler"]
+
+[node name="WaitClick" type="Node" parent="Fabler/States"]
+script = ExtResource("5_c032i")
+
+[node name="NoWaitClick" type="Node" parent="Fabler/States"]
+script = ExtResource("7_ytc62")
+
+[node name="Choice" type="Node" parent="Fabler/States" node_paths=PackedStringArray("ui_choice_vbox", "ui_choice_panel")]
+script = ExtResource("8_2b1y0")
+ui_choice_vbox = NodePath("../../../Control/ChoicesTextureRect/ChoicesVBoxContainer")
+ui_choice_panel = NodePath("../../../Control/ChoicesTextureRect")
+
+[node name="Player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("idleState", "walkState", "interactingState")]
+script = ExtResource("9_b5pcw")
+idleState = NodePath("States/Idle")
+walkState = NodePath("States/Walk")
+interactingState = NodePath("States/Interacting")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75024414, 0)
+shape = SubResource("CapsuleShape3D_2b1y0")
+
+[node name="VisualsMeshInstance3D" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_u3tdf")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.442, 5.338)
+
+[node name="SubViewport" type="SubViewport" parent="Player"]
+transparent_bg = true
+size = Vector2i(256, 256)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player/SubViewport"]
+sprite_frames = SubResource("SpriteFrames_2b1y0")
+autoplay = "default"
+frame_progress = 0.75256366
+centered = false
+
+[node name="States" type="Node" parent="Player"]
+
+[node name="Idle" type="Node" parent="Player/States" node_paths=PackedStringArray("interactArea")]
+script = ExtResource("13_m57vs")
+interactArea = NodePath("../../InteractArea3D")
+
+[node name="Walk" type="Node" parent="Player/States"]
+script = ExtResource("14_ivreu")
+
+[node name="Interacting" type="Node" parent="Player/States"]
+script = ExtResource("15_m57vs")
+
+[node name="InteractArea3D" type="Area3D" parent="Player"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/InteractArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4767456, 0)
+shape = SubResource("CapsuleShape3D_m57vs")
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Brian" type="CharacterBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6522632, 1, 2.272899)
+script = ExtResource("16_jbqsh")
+dialogue_position = ExtResource("17_2hxnd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NPCs/Brian"]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, -0.5, 0)
+mesh = SubResource("PlaneMesh_m57vs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCs/Brian"]
+shape = SubResource("ConvexPolygonShape3D_ivreu")
+
+[node name="SubViewport" type="SubViewport" parent="NPCs/Brian"]
+transparent_bg = true
+size = Vector2i(256, 256)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPCs/Brian/SubViewport"]
+sprite_frames = SubResource("SpriteFrames_gj6u5")
+autoplay = "default"
+frame_progress = 0.39544463
+centered = false
+
+[connection signal="dialogue_stopped" from="Fabler" to="Player" method="_on_fabler_dialogue_stopped"]
+[connection signal="interaction_started" from="Player/States/Idle" to="Fabler" method="_on_idle_interaction_started"]
